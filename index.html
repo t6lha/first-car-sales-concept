@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>First Car Sales, used cars in Southdale, Johannesburg</title>
+<meta name="description" content="Used cars in Southdale, Johannesburg. Walk around every car online, check the photos, then come and drive it. 41 Alamein Road, 011 680 7388.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#3d4046;--wall-deep:#303338;--tile:#e9ebec;--tile-2:#d5d9dc;--ink:#212327;--soft:#575b62;--plate:#c1132c;--plate-deep:#9d0c21;--ok:#1d7a4b;
+ --pad:clamp(1.15rem,3.6vw,3.5rem);--wide:"wdth" 118}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.1rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.55 Archivo,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--tile)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-variation-settings:var(--wide);font-weight:750;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.5vw,2.9rem)}
+img{display:block;max-width:100%}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1f6fd6;outline-offset:3px;border-radius:4px}
+.dark :focus-visible{outline-color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-variant-numeric:tabular-nums}
+
+/* The dealer plate: the one loud element */
+.plate{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.1rem;padding:.6rem 1.35rem;border:0;border-radius:7px;background:var(--plate);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2;transition:background .15s}
+.plate::before{content:"";position:absolute;inset:4px;border:1.5px solid rgb(255 255 255/.6);border-radius:4px;pointer-events:none}
+.plate:hover{background:var(--plate-deep)}.plate:active{transform:translateY(1px)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.2rem;border:1.5px solid currentColor;border-radius:7px;background:none;font-weight:650;text-decoration:none;line-height:1.2}
+.ghost:hover{background:rgb(0 0 0/.07)}.dark .ghost:hover{background:rgb(255 255 255/.12)}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.6rem;padding:.6rem var(--pad);background:#f7f8f8;border-bottom:1px solid var(--tile-2)}
+header img{height:46px;width:auto}
+header nav{display:flex;gap:1.5rem;margin-left:auto}
+header nav a{text-decoration:none;font-weight:600;padding:.5rem 0;border-bottom:2px solid transparent}
+header nav a:hover{border-color:var(--plate)}
+.call{text-decoration:none;font-weight:700;white-space:nowrap}
+.state{display:block;font-size:.85rem;font-weight:500;color:var(--soft);line-height:1.2}
+.state.open{color:var(--ok)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);background:var(--wall);color:#fff;min-height:min(43rem,calc(100svh - 68px))}
+.pitch{display:flex;flex-direction:column;justify-content:center;gap:1.4rem;padding:2.5rem clamp(1.5rem,3vw,3rem) 2.5rem var(--pad)}
+.hero h1{font-size:clamp(2.35rem,4.35vw,4.3rem)}
+.pitch p{max-width:36ch;color:#dfe1e4;font-size:1.13rem}
+.finder{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.5rem;max-width:30rem}
+.finder .plate{grid-column:1/-1}
+.field{display:grid;gap:.3rem;font-size:.94rem;font-weight:600}
+.field input,.field select{width:100%;min-height:3rem;padding:.55rem .8rem;border:1.5px solid #8b9097;border-radius:7px;background:#fff;color:var(--ink);font-weight:500;font-size:1rem}
+.stagewrap{position:relative;min-width:0;display:grid}
+
+/* Walk-around */
+.walk{position:relative;overflow:hidden;background:#74777d center/cover;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.walk:active{cursor:grabbing}
+.walk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.walk img.prev{opacity:1;z-index:1}
+.walk img.on{opacity:1;z-index:2;transition:opacity .16s linear}
+.walk.still{cursor:default}
+.orbit{position:absolute;right:1rem;bottom:1rem;z-index:4;display:flex;align-items:center;gap:.7rem;padding:.5rem .9rem .5rem .55rem;border-radius:12px;background:rgb(32 34 38/.84);color:#fff;font-size:.94rem;font-weight:600;line-height:1.25;pointer-events:none}
+.orbit svg{width:58px;height:58px;flex:none}
+.orbit .eye{transform-origin:50px 50px;transition:transform .25s ease-out}
+.orbit small{display:block;font-weight:400;font-size:.85rem;color:#d8dadd}
+.tag{position:absolute;left:1rem;bottom:1rem;z-index:4;flex-direction:column;align-items:flex-start;gap:0;padding:.75rem 1.25rem;text-align:left}
+.tag b{font-size:1.45rem;font-variation-settings:var(--wide)}
+.next{position:absolute;right:1rem;top:1rem;z-index:4;border:0;background:rgb(32 34 38/.84);color:#fff;min-height:2.75rem}
+.next:hover{background:var(--ink)!important}
+
+/* Stock */
+.stock{padding:clamp(3rem,6vw,5rem) var(--pad)}
+.stock>h2+p{margin-top:.8rem;max-width:62ch;color:var(--soft)}
+.linkish{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:1rem 1.4rem;margin:1.8rem 0 1.4rem;padding-bottom:1.4rem;border-bottom:1.5px solid var(--tile-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;flex-basis:100%}
+.chips button{min-height:2.75rem;padding:.4rem 1rem;border:1.5px solid #a9aeb4;border-radius:99px;background:none;font-weight:600}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .field{min-width:9.5rem;color:var(--ink)}
+.filters .budget{flex:1 1 15rem;max-width:24rem}
+input[type=range]{accent-color:var(--plate);width:100%;height:3rem;margin:0;padding:0!important;border:0!important;background:none!important;min-height:0!important}
+.count{font-weight:650;margin-bottom:1.3rem}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr));gap:2.6rem 1.6rem}
+.car{display:block;text-decoration:none}
+.car .walk{aspect-ratio:14/10;border-radius:5px;cursor:pointer}
+.ticks{position:absolute;left:10px;right:10px;bottom:9px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.ticks i{flex:1;height:4px;border-radius:2px;background:rgb(255 255 255/.55)}.ticks i.on{background:var(--plate)}
+.car:hover .ticks,.car:focus-visible .ticks,.car.live .ticks{opacity:1}
+.car h3{margin-top:.85rem;font-size:1.18rem;line-height:1.25;font-weight:700}
+.car:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--plate)}
+.car .facts{color:var(--soft);font-size:1rem}
+.car .cost{display:flex;align-items:baseline;gap:.7rem;margin-top:.35rem}
+.cost b{font-size:1.45rem;font-variation-settings:var(--wide);letter-spacing:-.01em}.cost span{color:var(--soft);font-size:.97rem}
+.none{padding:2rem 0;max-width:46ch}.none p{margin:.5rem 0 1.2rem}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:3.2rem;padding-top:1.8rem;border-top:1.5px solid var(--tile-2)}
+.ask p{font-size:1.15rem;max-width:44ch}
+
+/* Finance */
+.finance{background:var(--wall);color:#fff;padding:clamp(3rem,6vw,5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.monthly{font-variation-settings:var(--wide);font-weight:750;font-size:clamp(3rem,7.4vw,6.2rem);line-height:1;letter-spacing:-.04em;margin:1.4rem 0 .4rem}
+.finance .sub{color:#dfe1e4}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 2rem;margin-top:1.8rem}
+.sliders label{display:grid;font-weight:600}.sliders output{font-weight:700;float:right}
+.sliders input[type=range]{accent-color:#fff}
+.papers h3{font-size:1.3rem;margin-bottom:.9rem}
+.papers li{display:flex;gap:.8rem;padding:.75rem 0;border-top:1px solid rgb(255 255 255/.22)}
+.papers input{width:1.35rem;height:1.35rem;margin:.12rem 0 0;accent-color:var(--plate);flex:none}
+.papers label{cursor:pointer}.papers small{display:block;color:#d3d6da;font-size:.95rem}
+.papers p{margin-top:1rem;color:#dfe1e4}.papers .plate{margin-top:1.4rem}
+
+/* Sell */
+.sell{padding:clamp(3rem,6vw,5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);background:#f7f8f8}
+.sell p{margin-top:1rem;max-width:42ch;color:var(--soft)}
+.sell form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.sell .full{grid-column:1/-1}.sell form .plate{justify-self:start}
+.err{color:var(--plate-deep);font-weight:600;font-size:.94rem}.field [aria-invalid=true]{border-color:var(--plate)}
+
+/* Visit */
+.visit{padding:clamp(3rem,6vw,5rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem clamp(2rem,6vw,6rem)}
+.visit address{font-style:normal;font-size:1.25rem;margin:1rem 0 1.4rem}
+.hours{border-collapse:collapse;width:100%;max-width:26rem;margin:1.6rem 0 .8rem}
+.hours td,.hours th{padding:.5rem 0;text-align:left;border-top:1px solid var(--tile-2);font-weight:400}.hours td{text-align:right}
+.hours tr.today>*{font-weight:750}
+.map{border:0;width:100%;height:100%;min-height:24rem;border-radius:5px;background:var(--tile-2);filter:grayscale(.85)}
+.team{grid-column:1/-1;margin-top:1.4rem}
+.team h3{font-size:1.4rem;margin-bottom:1rem}
+.team ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.6rem}
+.team li{border-top:3px solid var(--ink);padding-top:.8rem}.team b{display:block;font-size:1.12rem}.team span{color:var(--soft)}
+.team a{display:block;font-weight:600;text-underline-offset:3px;padding:.2rem 0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+footer{background:var(--wall-deep);color:#dfe1e4;padding:2.2rem var(--pad);display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;font-size:.97rem}
+footer p:last-child{margin-left:auto}
+.dock{display:none}
+
+/* Car view */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tile);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(20rem,1fr);align-items:start}
+body:has(dialog[open]){overflow:hidden}
+.view{position:sticky;top:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--wall-deep)}
+#dStage{align-items:center}.view .walk{view-transition-name:car;aspect-ratio:4/3;width:100%;max-height:100%}
+.view .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;z-index:3;background:var(--wall-deep)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:thin;scrollbar-color:#8b9097 transparent}
+.thumbs button{position:relative;flex:none;width:104px;height:74px;padding:0;border:3px solid transparent;border-radius:5px;overflow:hidden;background:var(--wall)}
+.thumbs button[aria-pressed=true]{border-color:#fff}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs span{position:absolute;inset:auto 0 0;padding:.12rem .2rem;background:rgb(32 34 38/.86);color:#fff;font-size:.8rem;font-weight:600;line-height:1.35}
+.info{padding:1.4rem clamp(1.2rem,2.6vw,2.4rem) 2.5rem}
+.info .close{margin-bottom:1.6rem;min-height:2.75rem}
+.info h2{font-size:clamp(1.6rem,2.5vw,2.25rem)}
+.info .price{display:inline-flex;margin:1.1rem 0 .7rem;font-size:1.75rem;font-variation-settings:var(--wide);padding:.75rem 1.5rem}
+.info .price:hover{background:var(--plate)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;margin:1.5rem 0}
+.spec div{padding:.6rem 0;border-top:1px solid var(--tile-2)}.spec dt{color:var(--soft);font-size:.93rem}.spec dd{font-weight:700}
+.info .row{margin:1.3rem 0}.info .row>*{flex:1 1 auto;white-space:nowrap}
+.info h3{margin:1.6rem 0 .5rem;font-size:1.12rem}
+.feats{columns:2;column-gap:1.5rem}.feats li{padding:.28rem 0;break-inside:avoid;line-height:1.35}
+::view-transition-group(car){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+
+@media(max-width:1000px){header nav{display:none}.call{margin-left:auto;text-align:right}
+ .finance,.sell,.visit{grid-template-columns:minmax(0,1fr)}
+ dialog[open]{display:block}.view{position:relative;height:auto;grid-template-rows:auto auto}.view .walk{aspect-ratio:4/3;max-height:62vh;width:100%}
+ .info .close{position:fixed;top:.7rem;left:.7rem;z-index:9;margin:0;border:0;background:rgb(32 34 38/.88);color:#fff}.info .close:hover{background:var(--ink)}}
+@media(max-width:820px){
+ .hero{display:flex;flex-direction:column;min-height:0}.pitch{display:contents}
+ .hero h1{padding:1.7rem var(--pad) 1.2rem;font-size:clamp(2.1rem,9.4vw,3.2rem)}
+ .stagewrap{order:1}.hero .walk{aspect-ratio:1/1;max-height:62vh;width:100%}
+ .pitch p{order:2;padding:1.4rem var(--pad) 0;max-width:none}.finder{order:3;margin:1.2rem var(--pad) 2rem;max-width:none}
+ .orbit{padding:.4rem;right:.7rem;bottom:.7rem}.orbit div{display:none}.tag{left:.7rem;bottom:.7rem;padding:.65rem 1.05rem}.tag b{font-size:1.2rem}.next{top:.7rem;right:.7rem}#hero .orbit{inset:.7rem auto auto .7rem}
+ .filters .field{flex:1 1 8rem;min-width:0}.filters .budget{flex-basis:100%;max-width:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:2px var(--pad);scrollbar-width:none}.chips button{flex:none}
+ .sliders,.sell form{grid-template-columns:1fr}
+ .dock{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));background:#f7f8f8;border-top:1px solid var(--tile-2)}
+ footer{padding-bottom:6.5rem}footer p:last-child{margin-left:0}}
+@media(max-width:420px){.feats{columns:1}header img{height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#top" aria-label="First Car Sales, home"><img src="https://www.firstcarsales.co.za/wp-content/uploads/2015/02/firstcarsales1.png" alt="First Car Sales" width="272" height="66"></a>
+  <nav aria-label="Main"><a href="#cars">Cars</a><a href="#finance">Finance</a><a href="#sell">Sell or trade in</a><a href="#visit">Visit us</a></nav>
+  <a class="call num" href="tel:+27116807388">011 680 7388<span class="state" data-state></span></a>
+</header>
+
+<main id="top">
+<section class="hero dark">
+  <div class="pitch">
+    <h1>Walk around it before you drive over.</h1>
+    <p>Drag the car to see it from every side. Then check the cabin, the boot and the odometer, and come and drive it in Southdale.</p>
+    <form class="finder" id="finder">
+      <label class="field">Make<select id="fMake"></select></label>
+      <label class="field">Most you'd spend<select id="fMax"><option value="450000">Any price</option><option value="150000">R150 000</option><option value="200000">R200 000</option><option value="250000">R250 000</option><option value="300000">R300 000</option><option value="350000">R350 000</option></select></label>
+      <button class="plate" id="fGo">Show cars</button>
+    </form>
+  </div>
+  <div class="stagewrap" id="hero"></div>
+</section>
+
+<section class="stock" id="cars">
+  <h2>On the floor now</h2>
+  <p>Move across a photo to walk around the car. Monthly figures are estimates with <span id="assume"></span>. <a class="linkish" href="#finance">Change these</a></p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Body type" id="chips"></div>
+    <label class="field">Make<select id="make"></select></label>
+    <label class="field">Gearbox<select id="gear"><option value="">Any</option><option>Automatic</option><option>Manual</option></select></label>
+    <label class="field budget"><span>Up to <output class="num" id="maxOut"></output></span><input type="range" id="max" min="80000" max="450000" step="10000" value="450000"></label>
+    <label class="field">Sort by<select id="sort"><option value="new">Newest year</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="km">Lowest km</option></select></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="cars" id="grid"></ul>
+  <div class="ask"><p>Looking for something that isn't here? Tell us the car and the budget and we'll look for it.</p><a class="ghost" data-wa="Hi, I'm looking for a car you don't have on your site. I'm after: ">Request a car on WhatsApp</a></div>
+</section>
+
+<section class="finance dark" id="finance">
+  <div>
+    <h2 id="finTitle">What it costs a month</h2>
+    <p class="monthly num" id="monthly"></p>
+    <p class="sub" id="finSub"></p>
+    <div class="sliders">
+      <label><span>Car price<output id="oP"></output></span><input type="range" id="sP" min="80000" max="450000" step="100" value="249900"></label>
+      <label><span>Deposit<output id="oD"></output></span><input type="range" id="sD" min="0" max="50" step="5" value="10"></label>
+      <label><span>Months<output id="oM"></output></span><input type="range" id="sM" min="12" max="72" step="12" value="72"></label>
+      <label><span>Interest rate<output id="oR"></output></span><input type="range" id="sR" min="7" max="22" step="0.25" value="12"></label>
+    </div>
+  </div>
+  <div class="papers">
+    <h3>What to bring when you apply</h3>
+    <ul>
+      <li><input type="checkbox" id="d1"><label for="d1">ID document and driver's licence</label></li>
+      <li><input type="checkbox" id="d2"><label for="d2">Proof of residence<small>A utility bill works</small></label></li>
+      <li><input type="checkbox" id="d3"><label for="d3">Last month's payslip<small>Paid weekly? Bring five. Overtime or commission? Bring three months of payslips and bank statements</small></label></li>
+      <li><input type="checkbox" id="d4"><label for="d4">Marriage certificate, if you're married<small>In community of property, your spouse may need to apply too</small></label></li>
+    </ul>
+    <p>A R1 000 deposit holds the car once you're approved. We can also help you arrange insurance.</p>
+    <a class="plate" data-wa="Hi, I'd like to apply for finance on a car. What do you need from me?" data-to="fin">Start my application on WhatsApp</a>
+  </div>
+</section>
+
+<section class="sell" id="sell">
+  <div><h2>Sell us your car, or trade it in</h2><p>Give us the basics here. It opens WhatsApp with your message written, so you can add photos before you send it.</p></div>
+  <form id="sellForm" novalidate>
+    <label class="field full">What car is it?<input name="car" placeholder="2018 VW Polo 1.0 TSI" autocomplete="off" required data-msg="Tell us the make, model and year."></label>
+    <label class="field">Kilometres<input name="km" inputmode="numeric" placeholder="85 000" required data-msg="Add the reading, even roughly."></label>
+    <label class="field">Condition<select name="cond"><option>Excellent</option><option>Very good</option><option selected>Good</option><option>Fair</option><option>Poor</option></select></label>
+    <label class="field">Service history<select name="hist"><option>Full</option><option>Partial</option><option>None</option></select></label>
+    <label class="field">I want to<select name="want"><option value="sell my car">Sell it</option><option value="trade in my car">Trade it in</option></select></label>
+    <button class="plate">Write my WhatsApp</button>
+  </form>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>Come and drive it</h2>
+    <address>41 Alamein Road, Southdale<br>Johannesburg, 2091</address>
+    <div class="row"><a class="plate" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=First+Car+Sales+41+Alamein+Road+Southdale+Johannesburg">Get directions</a><a class="ghost num" href="tel:+27116807388">Call 011 680 7388</a></div>
+    <table class="hours num"><caption class="vh">Opening hours</caption><tbody id="hours"></tbody></table>
+    <p>Open on most public holidays. Phone first to check.</p>
+  </div>
+  <iframe class="map" loading="lazy" title="Map showing First Car Sales in Southdale" src="https://www.google.com/maps?q=41+Alamein+Road+Southdale+Johannesburg&z=15&output=embed"></iframe>
+  <div class="team"><h3>Who you'll deal with</h3><ul>
+    <li><b>Irfaan Hoosen</b><span>Sales</span><a class="num" href="tel:+27849860006">084 986 0006</a><a href="mailto:sales2@firstcarsales.co.za">sales2@firstcarsales.co.za</a></li>
+    <li><b>Mohammed Hoosen</b><span>Sales</span><a class="num" href="tel:+27769218800">076 921 8800</a><a href="mailto:sales5@firstcarsales.co.za">sales5@firstcarsales.co.za</a></li>
+    <li><b>Mohammed Hoosen</b><span>Finance and insurance</span><a class="num" href="tel:+27743213210">074 321 3210</a><a href="mailto:finance@firstcarsales.co.za">finance@firstcarsales.co.za</a></li>
+    <li><b>Yusuf Laher</b><span>Dealer principal</span><a class="num" href="tel:+27116807388">011 680 7388</a><a href="mailto:ylaher@firstcarsales.co.za">ylaher@firstcarsales.co.za</a></li>
+  </ul></div>
+</section>
+</main>
+
+<footer><p>First Car Sales is part of the Freeway Group.</p><p><a href="http://look4cars.co.za/">See cars across the group</a></p><p>Design concept for First Car Sales. Not the live website.</p></footer>
+<div class="dock"><a class="ghost" href="tel:+27116807388">Call</a><a class="plate" data-wa="Hi, I'm looking at your cars online.">WhatsApp</a></div>
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<script>
+const CARS=[{"id":"2017-bmw-m140i-t","n":"BMW M140i","make":"BMW","y":2017,"p":419900,"km":131000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"3.0","hist":"Partial","feats":["Downpipe fitted","Rear-wheel drive","Paddle shift gear change","18-inch M Sport alloy wheels","Run-flat tyres","Xenon headlights","LED daytime running lights","Sunroof","Front and rear park distance control","Cruise control","Leather seats","Multifunction steering wheel"],"walk":["2026/12/1-9.jpeg","2026/12/2-9.jpeg","2026/12/3-9.jpeg","2026/12/6-9.jpeg","2026/12/5-9.jpeg","2026/12/4-9.jpeg"],"odo":"2026/12/7-9.jpeg","rest":["2026/12/8.1.jpeg","2026/12/8-9.jpeg","2026/12/9-9.jpeg","2026/12/10-9.jpeg","2026/12/11-9.jpeg","2026/12/12-9.jpeg","2026/12/13-9.jpeg","2026/12/14-9.jpeg","2026/12/15-9.jpeg","2026/12/16-9.jpeg","2026/12/17-9.jpeg","2026/12/18-9.jpeg","2026/12/19-9.jpeg","2026/12/20-8.jpeg","2026/12/21-7.jpeg","2026/12/22-4.jpeg","2026/12/23-3.jpeg","2026/12/24-3.jpeg"],"sm":1},{"id":"hyundai-h-1-2-5-crdi-elite-auto-9-seater","n":"Hyundai H-1 2.5 CRDi Elite","make":"Hyundai","y":2019,"p":369900,"km":135000,"body":"People carrier","gear":"Automatic","fuel":"Diesel","eng":"2.5","hist":null,"feats":["Spare key","Premium leather interior","Touchscreen infotainment centre","Apple CarPlay and Android Auto","Rear-view camera","Rear park distance control","Front and rear air conditioning","Climate control","ABS braking system","Airbags","Electric windows","Electric mirrors"],"walk":["2026/12/1.jpeg","2026/12/2.jpeg","2026/12/3.jpeg","2026/12/6.jpeg","2026/12/5.jpeg","2026/12/4.jpeg"],"odo":"2026/12/7.jpeg","rest":["2026/12/8.jpeg","2026/12/9.jpeg","2026/12/10.jpeg","2026/12/11.jpeg","2026/12/12.jpeg","2026/12/13.1.jpeg","2026/12/13.jpeg","2026/12/14.jpeg","2026/12/15.jpeg","2026/12/16.jpeg","2026/12/17.jpeg","2026/12/18.jpeg","2026/12/19.1.jpeg","2026/12/19.jpeg","2026/12/20.jpeg","2026/12/21.jpeg","2026/12/15.1.jpeg"],"sm":1},{"id":"2018-bmw-x3-xdrive20d-m-sport","n":"BMW X3 xDrive20d M Sport","make":"BMW","y":2018,"p":359900,"km":162000,"body":"SUV","gear":"Automatic","fuel":"Diesel","eng":"2.0","hist":"Full","feats":[],"walk":["2026/10/1-8-e1791806332105.jpeg","2026/10/2-8-e1791806349746.jpeg","2026/10/3-7-e1791806367712.jpeg","2026/10/6-8-e1791806491823.jpeg","2026/10/5-8-e1791806418366.jpeg","2026/10/4-8-e1791806395597.jpeg"],"odo":"2026/10/7-7.jpeg","rest":["2026/10/8-8.jpeg","2026/10/9-8.jpeg","2026/10/10.1.jpeg","2026/10/10-8.jpeg","2026/10/11-8.jpeg","2026/10/12-8.jpeg","2026/10/13-7.jpeg","2026/10/14.1.jpeg","2026/10/14-7.jpeg","2026/10/15-7.jpeg","2026/10/16-7.jpeg","2026/10/17.1.jpeg","2026/10/17.2.jpeg","2026/10/17-6.jpeg","2026/10/18-8.jpeg","2026/10/19-3.jpeg","2026/10/20-8.jpeg","2026/10/21-4.jpeg","2026/10/22-2.jpeg","2026/10/23-2.jpeg"],"sm":1},{"id":"2013-mercedes-benz-slk250-auto","n":"Mercedes-Benz SLK250","make":"Mercedes-Benz","y":2013,"p":320900,"km":158000,"body":"Convertible & coupe","gear":"Automatic","fuel":"Petrol","eng":"2.0","hist":"Full","feats":["Spare keys","Electrically folding convertible hardtop","AMG 18-inch alloy wheels","Xenon headlights","LED daytime running lights","LED tail lights","Leather seats","Heated front seats","Electrically adjustable seats","Paddle shift gear selection","Navigation system"],"walk":["2026/11/1-6.jpeg","2026/11/2-6.jpeg","2026/11/3-5.jpeg","2026/11/6-6.jpeg","2026/11/5-6.jpeg","2026/11/4-6.jpeg"],"odo":"2026/11/7-6.jpeg","rest":["2026/11/8-6.jpeg","2026/11/9-6.jpeg","2026/11/10-6.jpeg","2026/11/11-6.jpeg","2026/11/12-6.jpeg","2026/11/13-6.jpeg","2026/11/14-6.jpeg","2026/11/15-6.jpeg","2026/11/16-6.jpeg","2026/11/17-6.jpeg","2026/11/18-6.jpeg","2026/11/19-6.jpeg","2026/11/20.1.jpeg","2026/11/20-5.jpeg","2026/11/21-5.jpeg","2026/11/22-5.jpeg"],"sm":1},{"id":"2023-vw-polo-1-0-life-manual","n":"Volkswagen Polo 1.0 Life","make":"Volkswagen","y":2023,"p":309900,"km":75995,"body":"Hatchback","gear":"Manual","fuel":"Petrol","eng":"1.0","hist":"Full","feats":["Panoramic sunroof","Spare keys","Digital instrument cluster","Push button start","Front and rear park distance control","Reverse camera","Parking assistance system","Cruise control","Automatic headlights","LED tail lights","Bluetooth audio streaming"],"walk":["2026/12/1-8.jpeg","2026/12/2-8.jpeg","2026/12/3-8.jpeg","2026/12/6-8.jpeg","2026/12/5-8.jpeg","2026/12/4-8.jpeg"],"odo":"2026/12/7-8.jpeg","rest":["2026/12/8-8.jpeg","2026/12/9-8.jpeg","2026/12/10-8.jpeg","2026/12/11-8.jpeg","2026/12/12-8.jpeg","2026/12/13-8.jpeg","2026/12/14.1.1.jpeg","2026/12/14.1-2.jpeg","2026/12/14-8.jpeg","2026/12/15-8.jpeg","2026/12/16-8.jpeg","2026/12/17-8.jpeg","2026/12/18-8.jpeg","2026/12/19-8.jpeg","2026/12/20-7.jpeg","2026/12/22-3.jpeg","2026/12/23-2.jpeg","2026/12/24-2.jpeg","2026/12/25-2.jpeg"],"sm":1},{"id":"2021-ford-everest-2-0bi-turbo-xlt","n":"Ford Everest 2.0 Bi-Turbo XLT","make":"Ford","y":2021,"p":299900,"km":242646,"body":"SUV","gear":"Automatic","fuel":"Diesel","eng":"2.0","hist":"Full","feats":["7-seater","18-inch alloy wheels","Continental CrossContact LX tyres","Spotlights","Bull bar","Push-button start/stop","Touchscreen infotainment centre","Built-in navigation","Bluetooth connectivity","Reverse camera","Multifunction steering wheel","Rear climate control"],"walk":["2026/12/1-7.jpeg","2026/12/2-7.jpeg","2026/12/3-7.jpeg","2026/12/6-7.jpeg","2026/12/5-7.jpeg","2026/12/4-7.jpeg"],"odo":"2026/12/7-7.jpeg","rest":["2026/12/8-7.jpeg","2026/12/9-7.jpeg","2026/12/10-7.jpeg","2026/12/11-7.jpeg","2026/12/12-7.jpeg","2026/12/13-7.jpeg","2026/12/14-7.jpeg","2026/12/15-7.jpeg","2026/12/16-7.jpeg","2026/12/17-7.jpeg","2026/12/18-7.jpeg","2026/12/19-7.jpeg","2026/12/20-6.jpeg","2026/12/21-6.jpeg","2026/12/22.1.jpeg","2026/12/22-2.jpeg","2026/12/23-1.jpeg","2026/12/24-1.jpeg","2026/12/25-1.jpeg","2026/12/26.jpeg","2026/12/27.jpeg","2026/12/28.1.jpeg","2026/12/28.jpeg","2026/12/29.jpeg","2026/12/30.jpeg"],"sm":0},{"id":"2014-mercedes-benz-c-class-c250-bluetec-avantgarde","n":"Mercedes-Benz C250 BlueTec Avantgarde","make":"Mercedes-Benz","y":2014,"p":289900,"km":109936,"body":"Sedan","gear":"Automatic","fuel":"Diesel","eng":"2.1","hist":null,"feats":["Premium leather seats","Panoramic sunroof","18-inch alloy wheels","Run-flat tyres","Xenon headlights","LED daytime running lights","Multi-function steering wheel","Cruise control","Dual-zone climate control","Electric windows","Electric mirrors","Front and rear park distance control"],"walk":["2026/11/1-4.jpeg","2026/11/2-4.jpeg","2026/11/3-3.jpeg","2026/11/6-4.jpeg","2026/11/5-4.jpeg","2026/11/4-4.jpeg"],"odo":"2026/11/7-4.jpeg","rest":["2026/11/8-4.jpeg","2026/11/9-4.jpeg","2026/11/10-4.jpeg","2026/11/11-4.jpeg","2026/11/12-4.jpeg","2026/11/13-4.jpeg","2026/11/14.1.jpeg","2026/11/14-4.jpeg","2026/11/15-4.jpeg","2026/11/16-4.jpeg","2026/11/17-4.jpeg","2026/11/18-4.jpeg","2026/11/19-4.jpeg","2026/11/20-3.jpeg","2026/11/21.1.jpeg","2026/11/21-3.jpeg","2026/11/22-3.jpeg"],"sm":1},{"id":"2015-hyundai-h-1-2-4-bus-gls","n":"Hyundai H-1 2.4 GLS","make":"Hyundai","y":2015,"p":279900,"km":113000,"body":"People carrier","gear":"Manual","fuel":"Petrol","eng":"2.4","hist":null,"feats":["Sliding side doors","Daytime running lights","Front fog lights","Multi-spoke alloy wheels","Rear park distance control","Radio and climate control","Multi-function steering wheel","Fold-down centre armrest","Spare wheel"],"walk":["2026/11/1-e1793619324668.jpeg","2026/11/2-e1793619368318.jpeg","2026/11/6-e1793619443551.jpeg","2026/11/5-e1793619420153.jpeg","2026/11/4-e1793619393415.jpeg"],"odo":"2026/11/7.jpeg","rest":["2026/11/8.1.jpeg","2026/11/8.jpeg","2026/11/9.jpeg","2026/11/10.jpeg","2026/11/11.jpeg","2026/11/12.jpeg","2026/11/13.jpeg","2026/11/14.jpeg","2026/11/15.jpeg","2026/11/16.jpeg","2026/11/17.jpeg","2026/11/18.jpeg","2026/11/19.jpeg"],"sm":1},{"id":"2020-toyota-starlet-xr-auto","n":"Toyota Starlet 1.4 XR","make":"Toyota","y":2020,"p":249900,"km":22000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.4","hist":"Full","feats":["Spare keys","Reverse camera","16-inch diamond cut alloy wheels","Front fog lights","Bluetooth audio","Handsfree calling","Multifunction steering wheel","Apple CarPlay and Android Auto","Air conditioning","Electric windows","Electric mirrors","Central locking"],"walk":["2026/07/1-10-e1784289550659.jpeg","2026/07/2-10-e1784289263871.jpeg","2026/07/3-10-e1784289275114.jpeg","2026/07/6-10-e1784289315709.jpeg","2026/07/5-10-e1784289303716.jpeg","2026/07/4-10-e1784289287324.jpeg"],"odo":"2026/07/7-10.jpeg","rest":["2026/07/8-10.jpeg","2026/07/9-10.jpeg","2026/07/10-10.jpeg","2026/07/11-9.jpeg","2026/07/12-9.jpeg","2026/07/13-8.jpeg","2026/07/14-8.jpeg","2026/07/15-8.jpeg","2026/07/16-8.jpeg","2026/07/17-7.jpeg","2026/07/18-8.jpeg","2026/07/19-8.jpeg","2026/07/20-8-e1784289336166.jpeg","2026/07/21-8.jpeg","2026/07/22-8.jpeg","2026/07/23-7.jpeg","2026/07/24-4.jpeg","2026/07/25-4.jpeg","2026/07/26-4.jpeg"],"sm":1},{"id":"2021-toyota-starlet-xr-auto-1-4","n":"Toyota Starlet 1.4 XR","make":"Toyota","y":2021,"p":249900,"km":13000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.4","hist":"Full","feats":["Reverse camera","Rear park distance control","16-inch diamond cut alloy wheels","Bluetooth audio","Handsfree calling","Multifunction steering wheel","Air conditioning","Electric windows","Electric mirrors","Central locking","Push button start","Keyless entry"],"walk":["2026/07/1-14-e1785405036785.jpeg","2026/07/2-14.jpeg","2026/07/3-14.jpeg","2026/07/6-14.jpeg","2026/07/5-14.jpeg","2026/07/4-14.jpeg"],"odo":"2026/07/7-14.jpeg","rest":["2026/07/8-14.jpeg","2026/07/9-14.jpeg","2026/07/10-14.jpeg","2026/07/11-13.jpeg","2026/07/12-13.jpeg","2026/07/13-12.jpeg","2026/07/14-12.jpeg","2026/07/15-12.jpeg","2026/07/16-12.jpeg","2026/07/17-11.jpeg","2026/07/18-11.jpeg","2026/07/19-12.jpeg","2026/07/20-12.jpeg","2026/07/21-12.jpeg","2026/07/22-11.jpeg","2026/07/23-9.jpeg","2026/07/24-5.jpeg"],"sm":1},{"id":"2019-toyota-corolla-hatch-1-2t-xr","n":"Toyota Corolla Hatch 1.2T XR","make":"Toyota","y":2019,"p":249900,"km":88400,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.2","hist":"Full","feats":["Spare keys","16-inch alloy wheels","Leather and Alcantara combination seats","Heated front seats","Power-adjustable 2-way lumbar support","Touchscreen infotainment centre","Bluetooth connectivity","Reverse camera","Cruise control","Dual-zone climate control","Sport mode"],"walk":["2026/12/1-5.jpeg","2026/12/2-5.jpeg","2026/12/3-5.jpeg","2026/12/6-5.jpeg","2026/12/5-5.jpeg","2026/12/4-5.jpeg"],"odo":"2026/12/7-5.jpeg","rest":["2026/12/8-5.jpeg","2026/12/9-5.jpeg","2026/12/10-5.jpeg","2026/12/11.1.jpeg","2026/12/11-5.jpeg","2026/12/12-5.jpeg","2026/12/13-5.jpeg","2026/12/14-5.jpeg","2026/12/15-5.jpeg","2026/12/16-5.jpeg","2026/12/17-5.jpeg","2026/12/18-5.jpeg","2026/12/19-5.jpeg","2026/12/20-5.jpeg","2026/12/21-5.jpeg"],"sm":1},{"id":"2012-bmw-320d-sport-line-t","n":"BMW 320d Sport Line","make":"BMW","y":2012,"p":239900,"km":127924,"body":"Sedan","gear":"Automatic","fuel":"Diesel","eng":"2.0","hist":"Partial","feats":["Spare keys","Leather seats","Sunroof","Reverse camera","Rear park distance control","Electric windows","Cruise control","Automatic headlights","Climate control","17-inch run-flat tyres"],"walk":["2026/11/1-5.jpeg","2026/11/2-5.jpeg","2026/11/3-4.jpeg","2026/11/6-5.jpeg","2026/11/5-5.jpeg","2026/11/4-5.jpeg"],"odo":"2026/11/7-5.jpeg","rest":["2026/11/8-5.jpeg","2026/11/9-5.jpeg","2026/11/10-5.jpeg","2026/11/11-5.jpeg","2026/11/12-5.jpeg","2026/11/13-5.jpeg","2026/11/14-5.jpeg","2026/11/15-5.jpeg","2026/11/16-5.jpeg","2026/11/17-5.jpeg","2026/11/18-5.jpeg","2026/11/19-5.jpeg","2026/11/20-4.jpeg","2026/11/21-4.jpeg","2026/11/22-4.jpeg","2026/11/23-3.jpeg","2026/11/24-1-rotated.jpeg","2026/11/25.jpeg","2026/11/26.jpeg"],"sm":1},{"id":"2021-toyota-starlet-1-4-xs-auto","n":"Toyota Starlet 1.4 XS","make":"Toyota","y":2021,"p":229900,"km":19858,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.4","hist":"Full","feats":["Spare key","Spare wheel and toolkit","Halogen multi-reflector headlamps","Rear LED combination lights","16-inch turbine-style alloy wheels","Multifunction steering wheel","Electric windows front and rear","Remote central locking","Bluetooth radio with handsfree system","Rear 12V power outlet"],"walk":["2026/12/1-6.jpeg","2026/12/2-6.jpeg","2026/12/3-6.jpeg","2026/12/6-6.jpeg","2026/12/5-6.jpeg","2026/12/4-6.jpeg"],"odo":"2026/12/7-6.jpeg","rest":["2026/12/8-6.jpeg","2026/12/9-6.jpeg","2026/12/10-6.jpeg","2026/12/11.1-1.jpeg","2026/12/11-6.jpeg","2026/12/12-6.jpeg","2026/12/13-6.jpeg","2026/12/14-6.jpeg","2026/12/15-6.jpeg","2026/12/16-6.jpeg","2026/12/17-6.jpeg","2026/12/18-6.jpeg","2026/12/19-6.jpeg"],"sm":1},{"id":"2015-mercedes-benz-c200-auto","n":"Mercedes-Benz C200","make":"Mercedes-Benz","y":2015,"p":219499,"km":136000,"body":"Sedan","gear":"Automatic","fuel":"Petrol","eng":"2.0","hist":null,"feats":["Leather seats","Xenon headlights","Front and rear park distance control","Climate control","Bluetooth","17-inch alloys, run-flat tyres","Automatic headlights","Spare keys"],"walk":["2026/01/1-1.jpg","2026/01/2-1.jpg","2026/01/3-1.jpg","2026/01/6-1.jpg","2026/01/5-1.jpg","2026/01/4-1.jpg"],"odo":null,"rest":["2026/01/7-1.jpg","2026/01/8-1.jpg","2026/01/9-1.jpg","2026/01/10-1.jpg","2026/01/11-1.jpg","2026/01/12-1.jpg","2026/01/13-1.jpg","2026/01/14-1.jpg","2026/01/15-1.jpg","2026/01/16-1.jpg","2026/01/17-1.jpg","2026/01/18-1.jpg","2026/01/19.jpg","2026/01/20.jpg","2026/01/21.jpg","2026/01/22.jpg","2026/01/23.jpg"],"sm":1},{"id":"2004-mercedes-benz-c230k-coupe-auto","n":"Mercedes-Benz C230K Coupe","make":"Mercedes-Benz","y":2004,"p":199900,"km":57000,"body":"Convertible & coupe","gear":"Automatic","fuel":"Petrol","eng":"1.8","hist":"Full","feats":["Supercharged 1.8 engine","Leather seats","Front and rear park distance control","17-inch alloys","Automatic headlights","Air conditioning","Spare keys"],"walk":["2025/08/1-1-e1754056811915.jpg","2025/08/2-1-e1754056827668.jpg","2025/08/3-1-e1754056847999.jpg","2025/08/6-1-e1754056895177.jpg","2025/08/5-1-e1754056882923.jpg","2025/08/4-1-e1754056869941.jpg"],"odo":null,"rest":["2025/08/7-1.jpg","2025/08/8-1.jpg","2025/08/9-1.jpg","2025/08/10-1.jpg","2025/08/11-1.jpg","2025/08/12-1.jpg","2025/08/13-1.jpg","2025/08/14-1.jpg","2025/08/16-1.jpg","2025/08/17-1.jpg","2025/08/18.jpg","2025/08/19.jpg","2025/08/20.jpg","2025/08/21.jpg","2025/08/22.jpg","2025/08/23.jpg","2025/08/24.jpg","2025/08/25.jpg"],"sm":1},{"id":"2019-kia-rio-hatch-1-4-ex-auto","n":"Kia Rio 1.4 EX","make":"Kia","y":2019,"p":199900,"km":138000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.4","hist":"Partial","feats":["Reverse camera","Apple CarPlay and Android Auto","Touchscreen","Bluetooth","Climate control","15-inch alloys","Front fog lights","Spare key"],"walk":["2026/10/1-10.jpeg","2026/10/2-10-e1792142259523.jpeg","2026/10/3-9-e1792142272414.jpeg","2026/10/6-10-e1792142319329.jpeg","2026/10/5-10-e1792142304308.jpeg","2026/10/4-10-e1792142285724.jpeg"],"odo":"2026/10/7-9.jpeg","rest":["2026/10/8-10.jpeg","2026/10/9-10.jpeg","2026/10/10-10.jpeg","2026/10/11-10.jpeg","2026/10/12-10.jpeg","2026/10/13-9.jpeg","2026/10/14-9.jpeg","2026/10/15-9.jpeg","2026/10/16-9.jpeg","2026/10/17-8.jpeg","2026/10/18-10.jpeg","2026/10/19-5.jpeg","2026/10/20-10.jpeg","2026/10/21-5.jpeg","2026/10/22-4.jpeg"],"sm":1},{"id":"2014-ford-everest-3-0tdci-xlt","n":"Ford Everest 3.0 TDCi XLT","make":"Ford","y":2014,"p":199900,"km":175000,"body":"SUV","gear":"Manual","fuel":"Diesel","eng":"3.0","hist":"Full","feats":["Spare keys","16-inch alloy wheels","General Grabber all-terrain tyres","Front fog lights","Electric windows","Central locking","Immobiliser","Roof rails"],"walk":["2026/10/1-13.jpeg","2026/10/2-13-e1792587996524.jpeg","2026/10/3-12-e1792588010687.jpeg","2026/10/6-13-e1792588068800.jpeg","2026/10/5-13-e1792588048739.jpeg","2026/10/4-13-e1792588030311.jpeg"],"odo":"2026/10/7-12.jpeg","rest":["2026/10/8-13.jpeg","2026/10/9-13.jpeg","2026/10/10-13.jpeg","2026/10/11-13.jpeg","2026/10/12-13.jpeg","2026/10/13-12.jpeg","2026/10/14.1-1.jpeg","2026/10/14-12.jpeg","2026/10/15-12.jpeg","2026/10/16-12.jpeg","2026/10/17-11.jpeg","2026/10/18-13.jpeg","2026/10/19-8.jpeg","2026/10/20-13.jpeg","2026/10/21.1-1.jpeg","2026/10/21-8.jpeg"],"sm":1},{"id":"honda-jazz-1-2-comfort-auto","n":"Honda Jazz 1.2 Comfort","make":"Honda","y":2018,"p":189900,"km":135000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.2","hist":"Full","feats":["Spare key","Aftermarket infotainment screen","Bluetooth connectivity","Reverse camera","Air conditioning","Central locking","Electric windows and mirrors","Multi-function steering wheel","Radio/CD player"],"walk":["2026/11/1-3.jpeg","2026/11/2-3.jpeg","2026/11/3-2.jpeg","2026/11/6-3.jpeg","2026/11/5-3.jpeg","2026/11/4-3.jpeg"],"odo":"2026/11/7-3.jpeg","rest":["2026/11/8-3.jpeg","2026/11/9-3.jpeg","2026/11/10-3.jpeg","2026/11/11-3.jpeg","2026/11/12-3.jpeg","2026/11/13-3.jpeg","2026/11/14-3.jpeg","2026/11/15-3.jpeg","2026/11/16-3.jpeg","2026/11/17-3.jpeg","2026/11/18-3.jpeg","2026/11/19-3.jpeg","2026/11/20-2.jpeg","2026/11/21-2.jpeg","2026/11/22-2.jpeg","2026/11/23-2.jpeg"],"sm":1},{"id":"2021-toyota-starlet-xs-1-4-manual","n":"Toyota Starlet 1.4 XS","make":"Toyota","y":2021,"p":169900,"km":138000,"body":"Hatchback","gear":"Manual","fuel":"Petrol","eng":"1.4","hist":null,"feats":["Spare keys","Brand new tyres fitted","16-inch diamond-cut alloy wheels","Cloth interior","Electric windows","Central locking","Multifunction steering wheel","Radio with Bluetooth audio and hands-free calling"],"walk":["2026/12/1-10.jpeg","2026/12/2-10.jpeg","2026/12/3-10.jpeg","2026/12/6-10.jpeg","2026/12/5-10.jpeg","2026/12/4-10.jpeg"],"odo":"2026/12/7-10.jpeg","rest":["2026/12/8-10.jpeg","2026/12/9-10.jpeg","2026/12/10-10.jpeg","2026/12/11-10.jpeg","2026/12/12-10.jpeg","2026/12/13-10.jpeg","2026/12/14.1-3.jpeg","2026/12/14-10.jpeg","2026/12/15-10.jpeg","2026/12/16-10.jpeg","2026/12/17-10.jpeg","2026/12/18-10.jpeg","2026/12/19-10.jpeg"],"sm":1},{"id":"2013-honda-jazz-1-5-elegance-auto","n":"Honda Jazz 1.5 Elegance","make":"Honda","y":2013,"p":169900,"km":116420,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.5","hist":"Full","feats":["Spare key","Paddle shifters","Daytime running lights","Front fog lights","15-inch wheels with tyres","Electric windows","Central locking","Air conditioning","Multifunction steering wheel","Spare wheel and toolkit"],"walk":["2026/10/1-20.jpeg","2026/10/2-20.jpeg","2026/10/3-19.jpeg","2026/10/6-20.jpeg","2026/10/5-20.jpeg","2026/10/4-20.jpeg"],"odo":"2026/10/7-20.jpeg","rest":["2026/10/8-21.jpeg","2026/10/9-21.jpeg","2026/10/11-21.jpeg","2026/10/12-21.jpeg","2026/10/13-20.jpeg","2026/10/14-19.jpeg","2026/10/15-19.jpeg","2026/10/16-17.jpeg","2026/10/17-18.jpeg","2026/10/18-20.jpeg","2026/10/19-14-rotated.jpeg","2026/10/20-20.jpeg","2026/10/21-15.jpeg","2026/10/22-12.jpeg","2026/10/WhatsApp-Image-2026-10-22-at-17.04.14-1.jpeg","2026/10/WhatsApp-Image-2026-10-22-at-17.04.15-2-1.jpeg"],"sm":1},{"id":"2012-toyota-yaris-1-3-xs-auto","n":"Toyota Yaris 1.3 XS","make":"Toyota","y":2012,"p":159900,"km":117000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.3","hist":null,"feats":["Paddle shifters","Electric windows","Electric mirrors","Central locking","Cloth seats"],"walk":["2026/10/1-21.jpeg","2026/10/2-21.jpeg","2026/10/3-20.jpeg","2026/10/6-21.jpeg","2026/10/5-21.jpeg","2026/10/4-21.jpeg"],"odo":"2026/10/7-21.jpeg","rest":["2026/10/8-22.jpeg","2026/10/9-22.jpeg","2026/10/10-20.jpeg","2026/10/11-22.jpeg","2026/10/12-22.jpeg","2026/10/13-21.jpeg","2026/10/14.1-4.jpeg","2026/10/14-20.jpeg","2026/10/15-20.jpeg","2026/10/16-18.jpeg","2026/10/17-19.jpeg","2026/10/18.1-1.jpeg","2026/10/18-21.jpeg","2026/10/19-15.jpeg"],"sm":1},{"id":"2013-kia-cerato-sedan-1-6-auto","n":"Kia Cerato 1.6","make":"Kia","y":2013,"p":149900,"km":78000,"body":"Sedan","gear":"Automatic","fuel":"Petrol","eng":"1.6","hist":null,"feats":["Leather seats","Cruise control","Bluetooth","LED daytime running lights","Air conditioning","16-inch alloys","Electric windows"],"walk":["2025/10/1-1-e1759763339311.jpg","2025/10/2-1-e1759763351473.jpg","2025/10/3-1-e1759763366778.jpg","2025/10/6-1-e1759763413296.jpg","2025/10/5-1-e1759763400489.jpg","2025/10/4-1-e1759763383515.jpg"],"odo":null,"rest":["2025/10/7-1.jpg","2025/10/8-1.jpg","2025/10/9-1.jpg","2025/10/10-1.jpg","2025/10/11-1.jpg","2025/10/12-1.jpg","2025/10/13-1.jpg","2025/10/14-1.jpg","2025/10/15-1.jpg","2025/10/16-1.jpg","2025/10/17-1.jpg"],"sm":0},{"id":"kia-soul-1-6-auto","n":"Kia Soul 1.6","make":"Kia","y":2011,"p":139900,"km":133000,"body":"Hatchback","gear":"Automatic","fuel":"Petrol","eng":"1.6","hist":"Partial","feats":["Front fog lights","Bluetooth connectivity","CD player","Multi-function steering wheel","Air conditioning","Full electric windows","Electric side mirrors","Spare wheel"],"walk":["2026/10/1-5-e1791468209409.jpeg","2026/10/2-5-e1791468231714.jpeg","2026/10/3-4-e1791468261173.jpeg","2026/10/6-5-e1791468309600.jpeg","2026/10/5-5-e1791468289619.jpeg","2026/10/4-5-e1791468276558.jpeg"],"odo":"2026/10/7-5.jpeg","rest":["2026/10/8-5.jpeg","2026/10/9-5.jpeg","2026/10/10-5.jpeg","2026/10/11-5.jpeg","2026/10/12-5.jpeg","2026/10/18.1.jpeg","2026/10/18-5.jpeg","2026/10/19.1-1.jpeg","2026/10/20-5.jpeg","2026/10/21.1.1.1.jpeg","2026/10/21.1.1.jpeg","2026/10/21.1.jpeg","2026/10/21-3.jpeg","2026/10/22-1.jpeg","2026/10/23-1.jpeg","2026/10/24-1.jpeg"],"sm":1},{"id":"2014-ford-ecosport-1-0t-titanium","n":"Ford EcoSport 1.0T Titanium","make":"Ford","y":2014,"p":129900,"km":164897,"body":"SUV","gear":"Manual","fuel":"Petrol","eng":"1.0","hist":"Full","feats":["16-inch alloy wheels","Multi-function steering wheel","Bluetooth connectivity","Climate control air conditioning","Rear park distance control","Electric windows"],"walk":["2026/10/1-19.jpeg","2026/10/2-19.jpeg","2026/10/3-18.jpeg","2026/10/6-19.jpeg","2026/10/5-19.jpeg","2026/10/4-19.jpeg"],"odo":"2026/10/7-19.jpeg","rest":["2026/10/8-20.jpeg","2026/10/9-20.jpeg","2026/10/10-19.jpeg","2026/10/11-20.jpeg","2026/10/12-20.jpeg","2026/10/13-19.jpeg","2026/10/14-18.jpeg","2026/10/15-18.jpeg","2026/10/16-16.jpeg","2026/10/17-17.jpeg","2026/10/18-19.jpeg","2026/10/19-13.jpeg","2026/10/20.1-2.jpeg","2026/10/20-19.jpeg","2026/10/21-14.jpeg","2026/10/22-11.jpeg"],"sm":1},{"id":"2008-toyota-auris-1-4-rs-manual","n":"Toyota Auris 1.4 RS","make":"Toyota","y":2008,"p":109900,"km":184000,"body":"Hatchback","gear":"Manual","fuel":"Petrol","eng":"1.4","hist":"No","feats":["Air conditioning","Electric windows","Electric mirrors","Radio and CD player","Power steering","Cloth seats"],"walk":[],"odo":null,"rest":["2024/10/1-Photoroom-12.jpg","2024/10/2-Photoroom-13.jpg","2024/10/3-Photoroom-14.jpg","2024/10/4-Photoroom-15.jpg","2024/10/5-Photoroom-13.jpg","2024/10/6-10.jpeg","2024/10/7-14.jpeg","2024/10/8-13.jpeg","2024/10/9-12.jpeg","2024/10/10-14.jpeg","2024/10/11-14.jpeg","2024/10/12-13.jpeg","2024/10/13-10.jpeg","2024/10/14-12.jpeg","2024/10/15-11.jpeg"],"sm":1},{"id":"2006-mini-cooper-1-6-manual","n":"Mini Cooper 1.6","make":"Mini","y":2006,"p":89900,"km":219000,"body":"Hatchback","gear":"Manual","fuel":"Petrol","eng":"1.6","hist":"No","feats":["Sport seats","Cruise control","16-inch alloys","Air conditioning","Fog lights","ABS brakes","Central locking"],"walk":[],"odo":null,"rest":["2024/09/1-Photoroom-6-e1748506517988.jpg","2024/09/2-Photoroom-6-e1748506338292.jpg","2024/09/3-Photoroom-6-e1748506356883.jpg","2024/09/4-Photoroom-5.jpg","2024/09/5-Photoroom-5.jpg","2024/09/6.jpeg","2024/09/7.jpeg","2024/09/8.jpeg","2024/09/9.jpeg","2024/09/10.jpeg","2024/09/11.jpeg","2024/09/12.jpeg","2024/09/13.jpeg","2024/09/14.jpeg"],"sm":0}];
+const U='https://www.firstcarsales.co.za/wp-content/uploads/', $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const WA={sales:'27849860006',fin:'27743213210'};
+const wa=(m,to='sales')=>`https://wa.me/${WA[to]}?text=${encodeURIComponent(m)}`;
+const sp=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0'), R=n=>'R'+sp(n);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const full=u=>U+u, small=(c,u)=>c.sm?U+u.replace(/(\.jpe?g)$/,'-700x450$1'):U+u;
+const VIEWS=[['Front, right side',40],['Front',0],['Front, left side',-40],['Back, left side',-140],['Back',-180],['Back, right side',-220]];
+const viewsOf=c=>c.walk.length===5?VIEWS.filter((_,i)=>i!==2):VIEWS;
+const title=c=>`${c.y} ${c.n}`;
+
+/* ---- finance ---- */
+const fin=()=>({d:+$('#sD').value/100,m:+$('#sM').value,r:+$('#sR').value/1200});
+const monthly=p=>{const{d,m,r}=fin(),a=p*(1-d);return a*r/(1-Math.pow(1+r,-m))};
+
+/* ---- walk-around ---- */
+function makeWalk(el,car,{size='full',onChange}={}){
+  const n=car.walk.length, src=u=>size==='full'?full(u):small(car,u);
+  let i=0,loaded=false,imgs=[];
+  const add=(u,k)=>{const im=new Image();im.alt=k?'':`${title(car)}, photo`;im.draggable=false;im.decoding='async';im.src=src(u);if(k===0)im.className='on';el.append(im);return im};
+  const list=n?car.walk:[car.rest[0]];
+  imgs=[add(list[0],0)];
+  const load=()=>{if(loaded||n<2)return Promise.resolve();loaded=true;list.slice(1).forEach((u,k)=>imgs.push(add(u,k+1)));return Promise.all(imgs.map(m=>m.decode().catch(()=>{})))};
+  const go=t=>{if(n<2)return;t=((t%n)+n)%n;if(t===i||!imgs[t]?.complete||!imgs[t].naturalWidth)return;
+    imgs.forEach(m=>m.className='');imgs[i].className='prev';imgs[t].className='on';i=t;onChange?.(i)};
+  return{load,go,get i(){return i},n};
+}
+function dragWalk(el,w){
+  let x0=null,i0=0;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;x0=e.clientX;i0=w.i;el.setPointerCapture(e.pointerId);w.load()});
+  el.addEventListener('pointermove',e=>{if(x0===null)return;w.go(i0+Math.round((x0-e.clientX)/Math.max(45,el.clientWidth/8)))});
+  const end=()=>x0=null;el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('keydown',e=>{if(e.target!==el)return;const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();w.load().then(()=>w.go(w.i+s))}});
+}
+const orbitHTML=`<div class="orbit" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 5"/>
+<rect x="36" y="23" width="28" height="54" rx="10" fill="#e9ebec"/><path d="M39.5 42q10.500-6 21 0l-2 7h-17zM41 66h18l1.500 5q-10.500 4-21 0z" fill="#3d4046"/>
+<g class="eye"><path d="M50 21 40 5h20z" fill="#fff" fill-opacity=".3"/><circle cx="50" cy="8" r="7" fill="#e0304a" stroke="#fff" stroke-width="2.500"/></g></svg><div><span data-view></span><small>Drag to walk around</small></div></div>`;
+function stage(host,car,extra=''){
+  host.innerHTML=`<div class="walk ${car.walk.length?'':'still'}" ${car.walk.length?`tabindex="0" role="slider" aria-label="Walk around the ${title(car)}" aria-valuemin="1" aria-valuemax="${car.walk.length}"`:''}>${car.walk.length?orbitHTML:''}</div>${extra}`;
+  const el=host.firstElementChild,V=viewsOf(car),eye=el.querySelector('.eye');let turn=null;
+  const show=i=>{if(!eye)return;const a=V[i][1];if(turn===null)turn=a;else{let d=(a-turn)%360;if(d>180)d-=360;if(d<-180)d+=360;turn+=d}
+    eye.style.transform=`rotate(${turn}deg)`;el.querySelector('[data-view]').textContent=V[i][0];el.setAttribute('aria-valuenow',i+1);el.setAttribute('aria-valuetext',V[i][0])};
+  const w=makeWalk(el,car,{onChange:show});show(0);if(car.walk.length)dragWalk(el,w);
+  return{el,w};
+}
+
+/* ---- hero ---- */
+const HERO=['2019-toyota-corolla-hatch','2023-vw-polo','2018-bmw-x3','2014-ford-ecosport','2013-mercedes-benz-slk'].map(k=>CARS.find(c=>c.id.startsWith(k))).filter(Boolean);
+let h=0,run=0;
+async function hero(spin){
+  const c=HERO[h],my=++run;
+  const {el,w}=stage($('#hero'),c,`<a class="plate tag" href="#car=${c.id}"><span>${title(c)}</span><b class="num">${R(c.p)}</b></a><button class="ghost next" type="button">Next car</button>`);
+  $('#hero .next').onclick=()=>{h=(h+1)%HERO.length;hero(true).then(()=>{});$('#hero .next').focus({preventScroll:true})};
+  let touched=false;el.addEventListener('pointerdown',()=>touched=true);el.addEventListener('keydown',()=>touched=true);
+  await w.load();
+  if(!spin||still)return;
+  // One lap of the car, slowing as it returns to the front
+  for(const [k,t] of [250,170,170,190,230,300].entries()){await new Promise(r=>setTimeout(r,t));if(touched||my!==run)return;w.go(k+1)}
+}
+
+/* ---- stock ---- */
+const F={body:'',make:'',gear:'',max:450000,sort:'new'};
+const bodies=['Hatchback','SUV','Sedan','People carrier','Convertible & coupe'];
+const match=(c,f=F)=>(!f.body||c.body===f.body)&&(!f.make||c.make===f.make)&&(!f.gear||c.gear===f.gear)&&(f.max>=450000||c.p<=f.max);
+const SORT={new:(a,b)=>b.y-a.y||b.p-a.p,low:(a,b)=>a.p-b.p,high:(a,b)=>b.p-a.p,km:(a,b)=>a.km-b.km};
+const nCars=n=>n===1?'1 car':`${n} cars`;
+const cards=new Map(CARS.map(c=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<a class="car" href="#car=${c.id}" draggable="false"><div class="walk">${c.walk.length?`<div class="ticks">${c.walk.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div><h3>${title(c)}</h3><p class="facts num">${sp(c.km)} km, ${c.gear.toLowerCase()}, ${c.fuel.toLowerCase()}</p><p class="cost num"><b>${R(c.p)}</b><span data-pm="${c.p}"></span></p></a>`;
+  const a=li.firstElementChild,box=a.querySelector('.walk');let w,moved=0,sx=null;
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+    w=makeWalk(box,c,{size:'small',onChange:i=>a.querySelectorAll('.ticks i').forEach((t,k)=>t.classList.toggle('on',k===i))})},{rootMargin:'500px'}).observe(box);
+  const scrub=e=>{if(!w||w.n<2)return;const r=box.getBoundingClientRect();w.go(Math.min(w.n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*w.n))))};
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')w?.load()});
+  box.addEventListener('pointerdown',e=>{sx=e.clientX;moved=0;if(e.pointerType!=='mouse')w?.load()});
+  box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return scrub(e);if(sx!==null){moved=Math.max(moved,Math.abs(e.clientX-sx));if(moved>8){a.classList.add('live');scrub(e)}}});
+  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')w?.go(0);sx=null;a.classList.remove('live')});
+  a.addEventListener('click',e=>{if(moved>8){e.preventDefault();moved=0}});
+  return[c.id,li]}));
+function render(){
+  const list=CARS.filter(c=>match(c)).sort(SORT[F.sort]);
+  $('#grid').replaceChildren(...list.map(c=>cards.get(c.id)));
+  $('#count').textContent=list.length===CARS.length?`${CARS.length} cars`:`${list.length} of ${CARS.length} cars`;
+  if(!list.length){const li=document.createElement('li');li.className='none';li.innerHTML='<h3>No cars match all of that</h3><p>Raise the budget or clear the filters to see more.</p><button class="ghost" type="button">Clear filters</button>';
+    li.querySelector('button').onclick=()=>{Object.assign(F,{body:'',make:'',gear:'',max:450000});sync();render()};$('#grid').append(li)}
+  $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===F.body));
+}
+function sync(){$('#make').value=F.make;$('#gear').value=F.gear;$('#max').value=F.max;$('#maxOut').textContent=F.max>=450000?'any price':R(F.max)}
+const makes=[...new Set(CARS.map(c=>c.make))].sort();
+for(const s of ['#make','#fMake'])$(s).innerHTML='<option value="">Any make</option>'+makes.map(m=>`<option>${m}</option>`).join('');
+$('#chips').innerHTML=['',...bodies].map(b=>`<button type="button" data-b="${b.replace('&','&amp;')}">${b?b.replace('&','&amp;'):'All'} <span class="num">${CARS.filter(c=>!b||c.body===b).length}</span></button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){F.body=b.dataset.b;render()}};
+$('#make').onchange=e=>{F.make=e.target.value;render()};$('#gear').onchange=e=>{F.gear=e.target.value;render()};$('#sort').onchange=e=>{F.sort=e.target.value;render()};
+$('#max').oninput=e=>{F.max=+e.target.value;sync();render()};
+const quick=()=>({make:$('#fMake').value,max:+$('#fMax').value,body:'',gear:''});
+const tally=()=>{const n=CARS.filter(c=>match(c,quick())).length;$('#fGo').textContent=n?`Show ${nCars(n)}`:'No match, show all cars'};
+$('#fMake').onchange=$('#fMax').onchange=tally;
+$('#finder').onsubmit=e=>{e.preventDefault();const q=quick();if(!CARS.some(c=>match(c,q)))Object.assign(q,{make:'',max:450000});Object.assign(F,q);sync();render();$('#cars').scrollIntoView()};
+
+function money(){
+  const p=+$('#sP').value,{d,m}=fin(),v=monthly(p),rate=$('#sR').value;
+  $('#oP').textContent=R(p);$('#oD').textContent=`${Math.round(d*100)}% (${R(p*d)})`;$('#oM').textContent=m;$('#oR').textContent=rate+'%';
+  $('#monthly').textContent=R(v);
+  $('#finSub').textContent=`An estimate over ${m} months. You'd repay ${R(v*m)} in total on a loan of ${R(p*(1-d))}, before bank fees and insurance. Your bank sets the final rate.`;
+  $('#assume').textContent=`${d?Math.round(d*100)+'% deposit':'no deposit'} over ${m} months at ${rate}%`;
+  CARS.forEach(c=>cards.get(c.id).querySelector('[data-pm]').textContent=`about ${R(monthly(c.p))} a month`);
+}
+$$('.sliders input').forEach(i=>i.oninput=()=>{if(i.id==='sP')$('#finTitle').textContent='What it costs a month';money()});
+
+/* ---- car view ---- */
+const dlg=$('#dlg');let back=null;
+function build(c){
+  dlg.innerHTML=`<div class="view dark"><div id="dStage" style="display:grid;min-height:0"></div><div class="thumbs" role="group" aria-label="Photos"></div></div>
+  <div class="info"><button class="ghost close" type="button">Back to all cars</button><h2 id="dTitle" tabindex="-1" style="outline:0">${title(c)}</h2>
+  <div class="plate price num">${R(c.p)}</div><p class="num">About ${R(monthly(c.p))} a month. <button class="linkish" type="button" data-fin>Work out my repayment</button></p>
+  <div class="row"><a class="plate" target="_blank" rel="noopener" href="${wa(`Hi, is the ${title(c)} (${R(c.p)}, ${sp(c.km)} km) still available? I'd like to arrange a test drive.`)}">Ask about a test drive</a><a class="ghost num" href="tel:+27116807388">011 680 7388</a></div>
+  <dl class="spec num">${[['Odometer',sp(c.km)+' km'],['Year',c.y],['Gearbox',c.gear],['Fuel',c.fuel],['Engine',c.eng?c.eng+' litre':null],['Service history',c.hist?{Full:'Full',Partial:'Partial',No:'None'}[c.hist]:'Ask us']].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  ${c.feats.length?`<h3>What it comes with</h3><ul class="feats">${c.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}</div>`;
+  const {el,w}=stage($('#dStage'),c);el.style.backgroundImage=`url("${small(c,c.walk[0]||c.rest[0])}")`;w.load();
+  const T=dlg.querySelector('.thumbs'),items=[...(c.walk.length?[['walk',c.walk[0],'Walk around']]:[]),...(c.odo?[['p',c.odo,'Odometer']]:[]),...c.rest.map(u=>['p',u,''])];
+  items.forEach(([k,u,l],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);
+    b.innerHTML=`<img loading="lazy" alt="${l||'Photo '+(i+1)}" src="${small(c,u)}">${l?`<span aria-hidden="true">${l}</span>`:''}`;
+    b.querySelector('img').onerror=e=>{e.target.onerror=null;e.target.src=full(u)};
+    b.onclick=()=>{T.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));el.querySelector('.photo')?.remove();const o=el.querySelector('.orbit');if(o)o.hidden=k!=='walk',o.style.display=k==='walk'?'':'none';
+      if(k!=='walk'){const im=new Image();im.className='photo';im.alt=l?`${l} of the ${title(c)}`:`${title(c)}, photo ${i+1}`;im.src=full(u);el.append(im)}};
+    T.append(b)});
+  dlg.querySelector('.close').onclick=()=>shut();
+  dlg.querySelector('[data-fin]').onclick=()=>{$('#sP').value=c.p;$('#finTitle').textContent=`${title(c)}, a month`;money();back=null;shut();requestAnimationFrame(()=>$('#finance').scrollIntoView())};
+}
+const morph=(from,fn,to)=>{if(!document.startViewTransition||still)return fn();
+  if(from)from.style.viewTransitionName='car';const t=document.startViewTransition(()=>{if(from)from.style.viewTransitionName='';fn();if(to)to.style.viewTransitionName='car'});t.ready.catch(()=>{});setTimeout(()=>t.skipTransition(),900);t.finished.finally(()=>{if(to)to.style.viewTransitionName=''})};
+const thumb=id=>{const b=cards.get(id)?.querySelector('.walk');if(!b?.isConnected)return null;const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?b:null};
+let cur=null;
+function open(id){const c=CARS.find(x=>x.id===id);if(!c||cur===id)return;if(!dlg.open)back=document.activeElement;cur=id;
+  morph(thumb(id),()=>{build(c);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dTitle').focus({preventScroll:true})})}
+function hide(){if(!dlg.open)return;const id=cur;cur=null;morph(null,()=>{dlg.close();dlg.innerHTML='';back?.focus?.({preventScroll:true})},thumb(id))}
+function shut(){history.replaceState(null,'',location.pathname+location.search);hide()}
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+const route=()=>{const m=location.hash.match(/^#car=(.+)/);m?open(decodeURIComponent(m[1])):hide()};
+addEventListener('hashchange',route);
+
+/* ---- hours, in Johannesburg time ---- */
+const H=[['Sunday',[]],['Monday',[[8.5,17.5]]],['Tuesday',[[8.5,17.5]]],['Wednesday',[[8.5,17.5]]],['Thursday',[[8.5,17.5]]],['Friday',[[8.5,12],[14,17.5]]],['Saturday',[[8.5,13.5]]]];
+const clock=t=>`${Math.floor(t)}:${t%1?'30':'00'}`;
+function hours(){
+  const j=new Date(Date.now()+72e5),d=j.getUTCDay(),t=j.getUTCHours()+j.getUTCMinutes()/60,now=H[d][1].find(([a,b])=>t>=a&&t<b);
+  let s;if(now)s=`Open until ${clock(now[1])}`;else{const later=H[d][1].find(([a])=>a>t);if(later)s=`Opens at ${clock(later[0])}`;else{let k=1;while(!H[(d+k)%7][1].length)k++;s=`Opens ${k===1?'tomorrow':H[(d+k)%7][0]} at ${clock(H[(d+k)%7][1][0][0])}`}}
+  $$('[data-state]').forEach(e=>{e.textContent=s;e.classList.toggle('open',!!now)});
+  $('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><th scope="row">${H[i][0]}</th><td>${H[i][1].map(([a,b])=>`${clock(a)} to ${clock(b)}`).join(', ')||'Closed'}</td></tr>`).join('');
+}
+
+/* ---- WhatsApp links and the sell form ---- */
+$$('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa,a.dataset.to);a.target='_blank';a.rel='noopener'});
+$('#sellForm').onsubmit=e=>{e.preventDefault();const f=e.target;let bad=null;
+  f.querySelectorAll('[required]').forEach(i=>{i.parentElement.querySelector('.err')?.remove();const no=!i.value.trim();i.setAttribute('aria-invalid',no);if(no){const s=document.createElement('span');s.className='err';s.id='e-'+i.name;s.textContent=i.dataset.msg;i.after(s);i.setAttribute('aria-describedby',s.id);bad??=i}});
+  if(bad)return bad.focus();const v=Object.fromEntries(new FormData(f));
+  window.open(wa(`Hi, I'd like to ${v.want}.\nCar: ${v.car}\nKilometres: ${v.km}\nCondition: ${v.cond}\nService history: ${v.hist}`),'_blank','noopener')};
+
+sync();render();money();tally();hours();setInterval(hours,6e4);hero(true);route();
+</script>
+</body>
+</html>
